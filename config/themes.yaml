@@ -1,0 +1,18 @@
+# Thematic screens. Edit freely. min_exposure = estimated share of revenue tied to the theme.
+
+themes:
+  ai_infrastructure:
+    keywords: [data center, hyperscale, optical interconnect, liquid cooling, power distribution unit, AI server]
+    min_exposure: 0.25
+  power_and_grid:
+    keywords: [transmission, grid modernization, transformer, switchgear, interconnection queue, utility capex]
+    min_exposure: 0.30
+  defense_and_aerospace:
+    keywords: [defense budget, munitions, NATO, aftermarket, MRO, space launch]
+    min_exposure: 0.30
+  reshoring_and_automation:
+    keywords: [reshoring, nearshoring, factory automation, robotics, CHIPS Act, industrial automation]
+    min_exposure: 0.25
+  critical_minerals:
+    keywords: [copper, uranium, lithium, rare earth, offtake agreement]
+    min_exposure: 0.50

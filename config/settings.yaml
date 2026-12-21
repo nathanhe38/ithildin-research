@@ -1,0 +1,92 @@
+# Source of truth for the desk. The research agent reads this; only the user edits it.
+
+owner:
+  name: Your Name
+  sec_user_agent: "Your Name your.email@example.com"   # SEC EDGAR requires a name and email
+  timezone: America/Chicago
+  home_currency: CAD
+
+brand:
+  name: "Ithildin Research"        # change freely; never use another firm's name
+  color: "#1F4E79"
+
+mandate:
+  exchanges: [NYSE, NASDAQ, TSX]
+  market_cap_usd: {min: 2.0e9, max: 10.0e9}
+  min_price: {USD: 5, CAD: 5}
+  min_avg_daily_dollar_volume_usd: 10.0e6
+  styles: [growth_quality, value, thematic]
+  horizon_months: {min: 6, max: 18}
+  target_horizon_months: 12
+  exclusions: [pre_revenue_biotech, spac, otc, non_north_american_adr]
+  max_net_debt_to_ebitda: 3.5
+
+ratings:
+  # Thresholds apply to MISPRICING TODAY = probability-weighted value today / price - 1, after FX cost
+  # for US names bought with CAD . The 12-month target and expected total return are display only.
+  basis: mispricing_today
+  buy_min_return: 0.15
+  sell_max_return: -0.10
+  require_variant_view: true
+  require_catalyst_within_months: 18
+
+portfolio:
+  max_positions: 10
+  max_per_sector: 3
+  max_position_weight: 0.15
+  weighting: conviction        # High 1.5x, Medium 1.0x, Low 0.5x, normalized, capped
+  replacement_hurdle: 0.05     # a new Buy must beat the weakest holding's mispricing today by 5 pts
+  min_canadian_names: 0        # set if you want a floor
+
+accounts:
+  broker: your_broker
+  # Fill in contribution room so placement advice is realistic.
+  tfsa: {enabled: true, contribution_room_cad: 0}
+  rrsp: {enabled: true, contribution_room_cad: null}   # check CRA My Account / Notice of Assessment
+  non_registered: {enabled: true}                        # taxable cash account
+  holds_usd_cash: false        # true if you keep USD in the accounts (avoids per-trade conversion)
+  fx_cost_per_conversion: 0.015   # 1.5% is an assumed spread; check your broker's published rate
+  w8ben_on_file: true          # needed for US stocks; no SSN required
+
+benchmarks:
+  US: IJH         # S&P MidCap 400 ETF
+  CA: XIC.TO      # S&P/TSX Capped Composite ETF
+  report_returns_in: [local, CAD]
+
+data:
+  academic_sources: research_only   # off | research_only | full  (WRDS, Dewey). See RESEARCH_DESK_RULES.md.
+  free_api_provider: fmp            # fmp | alphavantage
+  cache_days: {prices: 0, fundamentals: 7, filings: 30}
+
+schedule:
+  # Weekly rhythm : one Sunday cycle, then event-watch only between Sundays.
+  brief_every_days: 7
+  brief_weekday: Sunday
+  brief_ready_by_local: "07:00"
+  brief_words: {quiet: 900, news: 1200}   # hard limits for the weekly brief
+  deep_cycle_every_days: 7          # monitor + screen + new research + scorecard, before the weekly brief
+  reports_per_deep_cycle: 1         # with a 10-name cap, depth beats volume
+  event_watch: {enabled: true, every_hours: 2, market_hours_only: true}
+
+alerts:
+  # Anything here interrupts the weekly rhythm with an immediate alert; everything else waits for Sunday's brief.
+  price_move_sigma: 3.0             # one-day move vs 60-day volatility
+  price_move_abs: 0.12              # or a 12% one-day move
+  drawdown_from_rating: 0.20
+  target_hit: true
+  events: [earnings_release, guidance_change, ceo_or_cfo_change, m_and_a, dividend_cut,
+           going_concern, restatement, sec_or_osc_action, trading_halt, rating_downgrade_to_junk]
+  max_alerts_per_day: 3
+
+notify:
+  command: ".venv/bin/python scripts/notify.py {path}"   # Gmail email (NOTIFY_METHOD=email in .env)
+
+personal_context:
+  holdings_file: config/holdings.csv   # optional; ticker, shares, avg_cost, account
+  experience: "knows accounting basics; explain jargon once"
+
+account_map:
+  # One entry per account: {type: tfsa | rrsp | non_registered, total_equity: CAD}
+  account_a: {type: non_registered, total_equity: null}
+  account_b: {type: tfsa, total_equity: null}
+  account_c: {type: rrsp, total_equity: null}

@@ -1,0 +1,20 @@
+pandas
+numpy
+requests
+yfinance
+openpyxl
+matplotlib
+weasyprint        # optional at runtime: needs `brew install pango`; Chrome is the fallback
+pyyaml
+python-dotenv
+wrds
+jinja2
+markdown
+xlrd              # Damodaran .xls datasets
+pypdf             # IR filing text extraction
+pypdfium2         # render PDF pages to PNG for visual QA
+formulas          # recalculate model.xlsx when LibreOffice is absent
+pytest
+lxml              # pandas.read_html
+tabulate
+certifi

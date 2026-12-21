@@ -1,0 +1,52 @@
+{
+  "permissions": {
+    "allow": [
+      "Skill",
+      "Task",
+      "Agent",
+      "TodoWrite",
+      "WebSearch",
+      "WebFetch",
+      "Read(/**)",
+      "Glob",
+      "Grep",
+      "Edit(/reports/**)",
+      "Edit(/briefs/**)",
+      "Edit(/alerts/**)",
+      "Edit(/ideas/**)",
+      "Edit(/runs/**)",
+      "Edit(/data/cache/**)",
+      "Edit(/data/universe/**)",
+      "Edit(/data/model_portfolio.csv)",
+      "Edit(/logs/**)",
+      "Bash(.venv/bin/python:*)",
+      "Bash(.venv/bin/python -m scripts.:*)",
+      "Bash(ls:*)",
+      "Bash(head:*)",
+      "Bash(tail:*)",
+      "Bash(wc:*)",
+      "Bash(grep:*)",
+      "Bash(date:*)",
+      "Bash(mkdir -p:*)",
+      "Bash(curl -sfL:*)",
+      "Bash(curl -sL:*)",
+      "Bash(file:*)"
+    ],
+    "deny": [
+      "Bash(sudo:*)",
+      "Bash(rm:*)",
+      "Bash(git push:*)",
+      "Bash(launchctl:*)",
+      "Bash(pmset:*)",
+      "Edit(/RESEARCH_DESK_RULES.md)",
+      "Edit(/config/**)",
+      "Read(/.env)",
+      "Edit(/.env)",
+      "Edit(/data/picks_ledger.csv)",
+      "Edit(/config/agent_permissions.json)",
+      "WebFetch(domain:your-broker.example.com)",
+      "WebFetch(domain:my.your-broker.example.com)",
+      "WebFetch(domain:login.your-broker.example.com)"
+    ]
+  }
+}

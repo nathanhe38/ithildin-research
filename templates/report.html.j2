@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ company }} ({{ exchange }}: {{ ticker_short }}): Initiation</title>
+<style>
+:root { --accent: {{ accent }}; --brand-name: "{{ brand_name }}"; }
+{{ css }}
+@page { @top-left { content: "{{ brand_name }}"; } @top-right { content: "{{ company }} ({{ exchange }}: {{ ticker_short }})"; } }
+@page :first { @top-left { content: none; } @top-right { content: none; } }
+</style>
+</head>
+<body>
+<span class="company-running">{{ company }} ({{ exchange }}: {{ ticker_short }})</span>
+
+<section class="cover">
+  <div class="band"><span class="brand">{{ brand_name }}</span><span class="kind">Equity Research | Initiation of Coverage</span></div>
+  <div class="title-row">
+    <div class="name">{{ company }}</div>
+    <div class="meta">{{ sector }}<br>Initiation, {{ report_month }}</div>
+  </div>
+  {% if mandate_flag %}<div class="flag">{{ mandate_flag }}</div>{% endif %}
+  <div class="cover-grid">
+    <div class="cover-main">
+      <h3>Investment Overview</h3>
+      {{ overview_html | safe }}
+    </div>
+    <aside class="sidebar">
+      <div class="ticker">{{ exchange }}: {{ ticker_short }}</div>
+      <div class="rating">{{ rating }} <span style="font-size:8.5pt;font-weight:600;color:#595959">({{ conviction }} conviction)</span></div>
+      <table>
+      {% for k, v, m in sidebar %}<tr><td class="k">{{ k }}</td><td class="v">{{ v }}{% if m %}<sup>{{ m }}</sup>{% endif %}</td></tr>
+      {% endfor %}
+      </table>
+      {% if sidebar_notes %}<div class="sidenotes">{% for m, n in sidebar_notes %}<div><sup>{{ m }}</sup> {{ n }}</div>{% endfor %}</div>{% endif %}
+      {% if price_chart %}<img src="{{ price_chart }}" alt="Two-year price performance versus benchmark">{% endif %}
+    </aside>
+  </div>
+</section>
+
+{% for s in sections %}
+<section class="section{% if s.pagebreak %} pagebreak{% endif %}">
+  <h2>{{ s.title }}</h2>
+  {{ s.html | safe }}
+</section>
+{% endfor %}
+
+<section class="section">
+  <h2>Sources</h2>
+  <ol class="sources">
+  {% for s in sources %}<li value="{{ s.id }}">{{ s.title }}{% if s.date %} ({{ s.date }}){% endif %}. {{ s.url_or_table }}</li>
+  {% endfor %}
+  </ol>
+  {% if desk_files %}
+  <h3>Desk files</h3>
+  <p class="deskintro">Working files from the desk's own process. They are not sources and carry no citation numbers.</p>
+  <ul class="desk">
+  {% for d in desk_files %}<li><b>{{ d.name }}</b>: {{ d.path }}</li>
+  {% endfor %}
+  </ul>
+  {% endif %}
+  <div class="disclaimer">{{ disclaimer }}</div>
+</section>
+</body>
+</html>

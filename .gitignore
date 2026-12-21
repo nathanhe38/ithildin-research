@@ -1,0 +1,21 @@
+# Secrets and personal data
+.env
+config/holdings.csv
+
+# Generated output and caches (sample report lives in samples/)
+data/*
+!data/picks_ledger.csv
+runs/
+logs/
+reports/
+briefs/
+ideas/
+alerts/
+references/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.DS_Store
